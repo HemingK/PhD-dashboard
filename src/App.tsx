@@ -6,7 +6,7 @@ import HomePage from './pages/HomePage'
 import PapersPage from './pages/PapersPage'
 import PartTimePage from './pages/PartTimePage'
 import PresentationPage from './pages/PresentationPage'
-import TasksPage from './pages/TasksPage'
+import Tasks from './pages/Tasks'
 import WritingPage from './pages/WritingPage'
 
 type NavItem = { label: string; to: string }
@@ -82,7 +82,7 @@ export default function App() {
         <main className="flex-1 overflow-auto p-6">
           <Routes>
             <Route path="/" element={<HomePage />} />
-            <Route path="/tasks" element={<TasksPage />} />
+            <Route path="/tasks" element={<Tasks />} />
             <Route path="/calendar" element={<CalendarPage />} />
             <Route path="/papers" element={<PapersPage />} />
             <Route path="/writing" element={<WritingPage />} />
@@ -97,4 +97,3 @@ export default function App() {
     </div>
   )
 }
-
