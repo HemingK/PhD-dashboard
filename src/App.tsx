@@ -4,7 +4,7 @@ import Calendar from './pages/Calendar'
 import Dashboard from './pages/Dashboard'
 import Fitness from './pages/Fitness'
 import PapersPage from './pages/PapersPage'
-import PartTimePage from './pages/PartTimePage'
+import PartTimeJob from './pages/PartTimeJob'
 import PresentationPage from './pages/PresentationPage'
 import Tasks from './pages/Tasks'
 import WritingPage from './pages/WritingPage'
@@ -88,7 +88,7 @@ export default function App() {
             <Route path="/writing" element={<WritingPage />} />
             <Route path="/presentation" element={<PresentationPage />} />
             <Route path="/fitness" element={<Fitness />} />
-            <Route path="/part-time" element={<PartTimePage />} />
+            <Route path="/part-time" element={<PartTimeJob />} />
           </Routes>
         </main>
 
