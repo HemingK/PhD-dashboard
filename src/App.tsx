@@ -3,7 +3,7 @@ import { NavLink, Route, Routes } from 'react-router-dom'
 import Calendar from './pages/Calendar'
 import Dashboard from './pages/Dashboard'
 import Fitness from './pages/Fitness'
-import PapersPage from './pages/PapersPage'
+import LiteraturePage from './pages/Literature'
 import PartTimeJob from './pages/PartTimeJob'
 import PresentationPage from './pages/PresentationPage'
 import Tasks from './pages/Tasks'
@@ -15,7 +15,7 @@ const navItems: NavItem[] = [
   { label: '首页', to: '/' },
   { label: '任务', to: '/tasks' },
   { label: '日历', to: '/calendar' },
-  { label: '文献', to: '/papers' },
+  { label: '文献', to: '/literature' },
   { label: '写作', to: '/writing' },
   { label: '演示', to: '/presentation' },
   { label: '健身', to: '/fitness' },
@@ -84,7 +84,7 @@ export default function App() {
             <Route path="/" element={<Dashboard />} />
             <Route path="/tasks" element={<Tasks />} />
             <Route path="/calendar" element={<Calendar />} />
-            <Route path="/papers" element={<PapersPage />} />
+            <Route path="/literature" element={<LiteraturePage />} />
             <Route path="/writing" element={<WritingPage />} />
             <Route path="/presentation" element={<PresentationPage />} />
             <Route path="/fitness" element={<Fitness />} />

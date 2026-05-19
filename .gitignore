@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 
+# Uploaded PDFs (local server mode)
+uploads/*
+!uploads/.gitkeep
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
