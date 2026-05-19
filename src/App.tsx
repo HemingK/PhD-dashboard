@@ -1,8 +1,8 @@
 import { NavLink, Route, Routes } from 'react-router-dom'
 
-import CalendarPage from './pages/CalendarPage'
+import Calendar from './pages/Calendar'
+import Dashboard from './pages/Dashboard'
 import FitnessPage from './pages/FitnessPage'
-import HomePage from './pages/HomePage'
 import PapersPage from './pages/PapersPage'
 import PartTimePage from './pages/PartTimePage'
 import PresentationPage from './pages/PresentationPage'
@@ -81,9 +81,9 @@ export default function App() {
       <div className="mx-auto flex h-[calc(100vh-3.5rem)] max-w-6xl overflow-hidden">
         <main className="flex-1 overflow-auto p-6">
           <Routes>
-            <Route path="/" element={<HomePage />} />
+            <Route path="/" element={<Dashboard />} />
             <Route path="/tasks" element={<Tasks />} />
-            <Route path="/calendar" element={<CalendarPage />} />
+            <Route path="/calendar" element={<Calendar />} />
             <Route path="/papers" element={<PapersPage />} />
             <Route path="/writing" element={<WritingPage />} />
             <Route path="/presentation" element={<PresentationPage />} />
