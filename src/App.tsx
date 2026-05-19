@@ -2,7 +2,7 @@ import { NavLink, Route, Routes } from 'react-router-dom'
 
 import Calendar from './pages/Calendar'
 import Dashboard from './pages/Dashboard'
-import FitnessPage from './pages/FitnessPage'
+import Fitness from './pages/Fitness'
 import PapersPage from './pages/PapersPage'
 import PartTimePage from './pages/PartTimePage'
 import PresentationPage from './pages/PresentationPage'
@@ -87,7 +87,7 @@ export default function App() {
             <Route path="/papers" element={<PapersPage />} />
             <Route path="/writing" element={<WritingPage />} />
             <Route path="/presentation" element={<PresentationPage />} />
-            <Route path="/fitness" element={<FitnessPage />} />
+            <Route path="/fitness" element={<Fitness />} />
             <Route path="/part-time" element={<PartTimePage />} />
           </Routes>
         </main>

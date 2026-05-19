@@ -3,6 +3,7 @@ import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 
 import { useCalendarStore } from '../store/calendarStore'
+import { useHabitsStore } from '../store/habitsStore'
 import type { Task } from '../store/tasksStore'
 import { useTasksStore } from '../store/tasksStore'
 
@@ -19,6 +20,8 @@ function isDueToday(task: Task) {
 export default function Dashboard() {
   const tasks = useTasksStore((s) => s.tasks)
   const events = useCalendarStore((s) => s.events)
+  const habits = useHabitsStore((s) => s.habits)
+  const habitRecords = useHabitsStore((s) => s.records)
 
   const todayTasks = useMemo(() => {
     const list = tasks.filter((t) => isDueToday(t))
@@ -39,6 +42,18 @@ export default function Dashboard() {
     })
     return [...list].sort((a, b) => a.start.localeCompare(b.start))
   }, [events])
+
+  const habitTodayProgress = useMemo(() => {
+    const today = moment().format('YYYY-MM-DD')
+    const map = new Map<string, boolean>()
+    for (const r of habitRecords) {
+      if (r.date === today) map.set(r.habitId, r.completed)
+    }
+    const total = habits.length
+    const completed = habits.reduce((acc, h) => acc + (map.get(h.id) ? 1 : 0), 0)
+    const percent = total === 0 ? 0 : Math.round((completed / total) * 100)
+    return { total, completed, percent }
+  }, [habits, habitRecords])
 
   return (
     <div className="space-y-5">
@@ -72,6 +87,30 @@ export default function Dashboard() {
               <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
                 <div className="text-sm text-slate-600">今日时间块</div>
                 <div className="mt-1 text-2xl font-semibold">{todayEvents.length}</div>
+              </div>
+            </div>
+
+            <div className="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-4">
+              <div className="flex items-center justify-between gap-3">
+                <div>
+                  <div className="text-sm text-slate-600">今日打卡进度</div>
+                  <div className="mt-1 text-sm font-medium text-slate-900">
+                    {habitTodayProgress.completed} / {habitTodayProgress.total}（{habitTodayProgress.percent}%）
+                  </div>
+                </div>
+                <div className="w-40">
+                  <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">
+                    <div
+                      className="h-full rounded-full bg-emerald-600"
+                      style={{ width: `${habitTodayProgress.percent}%` }}
+                    />
+                  </div>
+                  <div className="mt-2 text-right text-xs text-slate-600">
+                    <Link className="text-blue-600 hover:underline" to="/fitness">
+                      去打卡
+                    </Link>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -181,4 +220,3 @@ export default function Dashboard() {
     </div>
   )
 }
-
