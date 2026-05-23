@@ -1,0 +1,27 @@
+services:
+  onlyoffice-documentserver:
+    image: onlyoffice/documentserver:latest
+    container_name: onlyoffice-docs
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+      - "443:443"
+    environment:
+      - JWT_ENABLED=false
+      - ALLOW_META_IP_ADDRESS=true
+    volumes:
+      - onlyoffice_data:/var/www/onlyoffice/Data
+      - onlyoffice_logs:/var/log/onlyoffice
+      - onlyoffice_fonts:/usr/share/fonts/truetype/custom
+      - ./onlyoffice-config/local.json:/etc/onlyoffice/documentserver/local.json
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/healthcheck"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+volumes:
+  onlyoffice_data:
+  onlyoffice_logs:
+  onlyoffice_fonts:

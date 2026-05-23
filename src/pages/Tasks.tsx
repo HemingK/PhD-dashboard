@@ -1,6 +1,7 @@
 import { format, parseISO } from 'date-fns'
 import { useEffect, useMemo, useState } from 'react'
 
+import { modeConfig, useModeStore } from '../store/modeStore'
 import type { Task, TaskCategory, TaskPriority } from '../store/tasksStore'
 import { useTasksStore } from '../store/tasksStore'
 
@@ -283,12 +284,27 @@ export default function Tasks() {
   const deleteTask = useTasksStore((s) => s.deleteTask)
   const toggleCompleted = useTasksStore((s) => s.toggleCompleted)
 
-  const [categoryFilter, setCategoryFilter] = useState<TaskCategory | '全部'>('全部')
+  const currentMode = useModeStore((s) => s.currentMode)
+  const modeCategories = modeConfig[currentMode].categories
+
+  // 根据当前模式设置默认分类筛选
+  const [categoryFilter, setCategoryFilter] = useState<TaskCategory | '全部'>(
+    modeCategories.length === 1 ? modeCategories[0] : '全部'
+  )
   const [priorityFilter, setPriorityFilter] = useState<TaskPriority | '全部'>('全部')
   const [sortMode, setSortMode] = useState<SortMode>('默认')
   const [searchQuery, setSearchQuery] = useState('')
   const [modalOpen, setModalOpen] = useState(false)
   const [editingTask, setEditingTask] = useState<Task | null>(null)
+
+  // 当模式切换时，自动更新分类筛选
+  useEffect(() => {
+    if (modeCategories.length === 1) {
+      setCategoryFilter(modeCategories[0])
+    } else {
+      setCategoryFilter('全部')
+    }
+  }, [currentMode, modeCategories])
 
   const filteredTasks = useMemo(() => {
     const q = searchQuery.trim().toLowerCase()
@@ -473,7 +489,7 @@ export default function Tasks() {
 
       {filteredTasks.length === 0 ? (
         <div className="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center text-slate-600">
-          暂无匹配任务。你可以调整筛选条件，或点击「添加任务」创建。
+          当前模式下暂无数据，请切换模式或添加任务。
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-3">

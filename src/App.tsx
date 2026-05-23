@@ -1,32 +1,29 @@
 import { NavLink, Route, Routes } from 'react-router-dom'
 
+import ModeSwitcher from './components/ModeSwitcher'
+import { modeConfig, useModeStore } from './store/modeStore'
 import Calendar from './pages/Calendar'
 import Dashboard from './pages/Dashboard'
 import Fitness from './pages/Fitness'
 import LiteraturePage from './pages/Literature'
 import PartTimeJob from './pages/PartTimeJob'
-import PresentationPage from './pages/PresentationPage'
+import Presentation from './pages/Presentation'
+import Settings from './pages/Settings'
 import Tasks from './pages/Tasks'
-import WritingPage from './pages/WritingPage'
-
-type NavItem = { label: string; to: string }
-
-const navItems: NavItem[] = [
-  { label: '首页', to: '/' },
-  { label: '任务', to: '/tasks' },
-  { label: '日历', to: '/calendar' },
-  { label: '文献', to: '/literature' },
-  { label: '写作', to: '/writing' },
-  { label: '演示', to: '/presentation' },
-  { label: '健身', to: '/fitness' },
-  { label: '兼职', to: '/part-time' },
-]
+import Writing from './pages/Writing'
+import WritingProject from './pages/WritingProject'
 
 function TopNav() {
+  const currentMode = useModeStore((s) => s.currentMode)
+  const navItems = modeConfig[currentMode].navItems
+
   return (
     <header className="border-b bg-white">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4">
-        <div className="text-sm font-semibold tracking-wide">PhD Dashboard</div>
+        <div className="flex items-center gap-3">
+          <div className="text-sm font-semibold tracking-wide">PhD Dashboard</div>
+          <ModeSwitcher />
+        </div>
         <nav className="flex flex-wrap items-center gap-1">
           {navItems.map((item) => (
             <NavLink
@@ -45,6 +42,19 @@ function TopNav() {
               {item.label}
             </NavLink>
           ))}
+          <NavLink
+            to="/settings"
+            className={({ isActive }) =>
+              [
+                'rounded-md px-3 py-2 text-sm transition-colors',
+                isActive
+                  ? 'bg-slate-900 text-white'
+                  : 'text-slate-500 hover:bg-slate-100 hover:text-slate-900',
+              ].join(' ')
+            }
+          >
+            ⚙ 设置
+          </NavLink>
         </nav>
       </div>
     </header>
@@ -85,10 +95,12 @@ export default function App() {
             <Route path="/tasks" element={<Tasks />} />
             <Route path="/calendar" element={<Calendar />} />
             <Route path="/literature" element={<LiteraturePage />} />
-            <Route path="/writing" element={<WritingPage />} />
-            <Route path="/presentation" element={<PresentationPage />} />
+            <Route path="/writing" element={<Writing />} />
+            <Route path="/writing/:projectId" element={<WritingProject />} />
+            <Route path="/presentation" element={<Presentation />} />
             <Route path="/fitness" element={<Fitness />} />
             <Route path="/part-time" element={<PartTimeJob />} />
+            <Route path="/settings" element={<Settings />} />
           </Routes>
         </main>
 
